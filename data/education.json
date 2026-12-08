@@ -1,0 +1,215 @@
+
+{
+  "education_id": "EDU001",
+  "school": "FPT Polytechnic",
+  "major": "Xử lý dữ liệu",
+  "degree": "Cao đẳng",
+  "start_date": "2025-01",
+  "end_date": "",
+  "subjects": [
+    {
+      "subject_name": "Tin học",
+      "gpa": 4.0,
+      "semester": "Summer 2025",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Nhập môn lập trình",
+      "gpa": 3.75,
+      "semester": "Summer 2025",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Tiếng Anh 1.1",
+      "gpa": 3.0,
+      "semester": "Summer 2025",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Nhập môn Công nghệ thông tin",
+      "gpa": 3.0,
+      "semester": "Summer 2025",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Kỹ năng học tập",
+      "gpa": 3.75,
+      "semester": "Spring 2025",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Giáo dục thể chất",
+      "gpa": 3.0,
+      "semester": "Fall 2025",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Nhập môn xử lý dữ liệu",
+      "gpa": 3.5,
+      "semester": "Fall 2025",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Xác suất và thống kê",
+      "gpa": 3.5,
+      "semester": "Fall 2025",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Phân tích dữ liệu cơ bản",
+      "gpa": 3.5,
+      "semester": "Fall 2025",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "SQL Cơ bản",
+      "gpa": 3.5,
+      "semester": "Fall 2025",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Tiếng Anh 1.2",
+      "gpa": 3.25,
+      "semester": "Fall 2025",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Giáo dục chính trị",
+      "gpa": 3.75,
+      "semester": "Spring 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Phân tích dữ liệu nâng cao",
+      "gpa": 3.0,
+      "semester": "Spring 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Trực quan dữ liệu cơ bản",
+      "gpa": 3.0,
+      "semester": "Spring 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Câu chuyện dữ liệu",
+      "gpa": 4.0,
+      "semester": "Spring 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Dự án mẫu (XLDL)",
+      "gpa": 4.0,
+      "semester": "Spring 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Tiếng Anh 2.1",
+      "gpa": 3.0,
+      "semester": "Spring 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Kỹ năng phát triển bản thân",
+      "gpa": 3.5,
+      "semester": "Spring 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "SQL Nâng cao",
+      "gpa": 3.5,
+      "semester": "Summer 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Trực quan dữ liệu nâng cao",
+      "gpa": 3.25,
+      "semester": "Summer 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Dự án 1 (XLDL)",
+      "gpa": 3.5,
+      "semester": "Summer 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Lập trình Python",
+      "gpa": 4.0,
+      "semester": "Summer 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Phân tích dữ liệu với NumPy",
+      "gpa": 3.5,
+      "semester": "Summer 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Tiếng Anh 2.2",
+      "gpa": 3.25,
+      "semester": "Summer 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Kho dữ liệu",
+      "gpa": null,
+      "semester": "",
+      "status": "Studying"
+    },
+    {
+      "subject_name": "Phân tích dữ liệu với Pandas",
+      "gpa": 3.75,
+      "semester": "Fall 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Trực quan dữ liệu với Python",
+      "gpa": null,
+      "semester": "",
+      "status": "Studying"
+    },
+    {
+      "subject_name": "Trực quan dữ liệu với Tableau",
+      "gpa": null,
+      "semester": "",
+      "status": "Not started"
+    },
+    {
+      "subject_name": "Kỹ năng làm việc",
+      "gpa": null,
+      "semester": "",
+      "status": "Studying"
+    },
+    {
+      "subject_name": "Khởi sự doanh nghiệp",
+      "gpa": 3.5,
+      "semester": "Fall 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Thực tập tốt nghiệp (XLDL)",
+      "gpa": null,
+      "semester": "",
+      "status": "Not started"
+    },
+    {
+      "subject_name": "Dự án tốt nghiệp (XLDL)",
+      "gpa": null,
+      "semester": "",
+      "status": "Not started"
+    },
+    {
+      "subject_name": "Pháp luật",
+      "gpa": 4.0,
+      "semester": "Summer 2026",
+      "status": "Passed"
+    },
+    {
+      "subject_name": "Giáo dục quốc phòng",
+      "gpa": 2.75,
+      "semester": "Summer 2025",
+      "status": "Passed"
+    }
+  ]
+}
