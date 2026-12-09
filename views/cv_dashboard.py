@@ -743,7 +743,10 @@ with tab_cnt:
     st.plotly_chart(f, width="stretch", key="sk_cnt")
 
 with tab_use:
-    d = snap_f.sort_values("usage")
+    d = snap_f[snap_f["usage"] > 0].sort_values("usage")   # bỏ kỹ năng chưa có dữ liệu
+    n_an = len(snap_f) - len(d)
+    if d.empty:
+        st.info("Chưa có kỹ năng nào có dữ liệu sử dụng trong khoảng đã chọn.")
     f = go.Figure(go.Bar(
         y=d["skill"], x=d["usage"], orientation="h",
         marker_color=[PAL[list(DEV_GROUPS).index(g) % len(PAL)] for g in d["group"]],
@@ -754,7 +757,10 @@ with tab_use:
                        "Dùng gần nhất: %{customdata[5]}<extra></extra>")))
     f.update_layout(title="Mức độ thường xuyên sử dụng của từng kỹ năng (0-100)", xaxis=dict(range=[0, 100]),
                     hoverlabel=dict(align="left"), height=max(360, 26 * len(d) + 100), margin=dict(t=50))
-    st.plotly_chart(f, width="stretch", key="sk_use")
+    if not d.empty:
+        st.plotly_chart(f, width="stretch", key="sk_use")
+    if n_an:
+        st.caption(f"Đã ẩn {n_an} kỹ năng chưa có dữ liệu sử dụng.")
 
 with tab_rad:
     allg = snapshot(ev, t1, t0)
@@ -1019,6 +1025,18 @@ st.header("🧩 Chi tiết năng lực và dự án")
 # ===========================================================================
 # BÀI 1: CARD NHÓM KỸ NĂNG
 # ===========================================================================
+@st.dialog("Chi tiết nhóm kỹ năng", width="large")
+def group_dialog(g):
+    st.subheader(f"{GROUPS[g]['icon']} {g}")
+    st.write(GROUPS[g]["desc"])
+    detail = table[table.group == g][["skill", "desc", "months", "projects", "courses", "level"]]
+    detail.columns = ["Kỹ năng", "Mô tả", "Kinh nghiệm (tháng)", "Số dự án", "Số khoá học", "Mức thành thạo"]
+    st.dataframe(detail, hide_index=True, width="stretch",
+                 column_config={"Mức thành thạo": st.column_config.ProgressColumn(
+                     "Mức thành thạo", min_value=0, max_value=100, format="%d")})
+    st.caption("Mức 0 = chưa có bằng chứng trong Skills / dự án / khoá học.")
+
+
 st.subheader("Nhóm kỹ năng chuyên môn")
 cols = st.columns(3)
 for i, (g, info) in enumerate(GROUPS.items()):
@@ -1030,18 +1048,10 @@ for i, (g, info) in enumerate(GROUPS.items()):
             st.write(info["desc"])
             st.markdown(f"**{len(sub)} kỹ năng** · điểm TB **{sub['level'].mean():.0f}/100**")
             st.caption(" · ".join(sub["skill"]))
-            st.button("Xem chi tiết", key=f"btn_{g}", on_click=pick, args=(g,), width="stretch",
-                      type="primary" if selected_card else "secondary")
-
-sel = st.session_state["group"]
-if sel in GROUPS:
-    st.subheader(f"{GROUPS[sel]['icon']} Chi tiết: {sel}")
-    detail = table[table.group == sel][["skill", "desc", "months", "projects", "courses", "level"]]
-    detail.columns = ["Kỹ năng", "Mô tả", "Kinh nghiệm (tháng)", "Số dự án", "Số khoá học", "Mức thành thạo"]
-    st.dataframe(detail, hide_index=True, width="stretch",
-                 column_config={"Mức thành thạo": st.column_config.ProgressColumn(
-                     "Mức thành thạo", min_value=0, max_value=100, format="%d")})
-    st.caption("Mức 0 = chưa có bằng chứng trong Skills / dự án / khoá học.")
+            if st.button("Xem chi tiết", key=f"btn_{g}", width="stretch",
+                         type="primary" if selected_card else "secondary"):
+                pick(g)
+                group_dialog(g)
 
 # ===========================================================================
 # BÀI 2 + BÀI 5a: RADAR VÀ TOOLTIP
