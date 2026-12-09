@@ -80,15 +80,6 @@ GROUPS = {
                                "desc": "Thiết kế kho dữ liệu và mô hình hoá dữ liệu phân tích."},
         },
     },
-    "Machine Learning": {
-        "icon": "🤖",
-        "desc": "Xây dựng mô hình học máy: hồi quy, phân loại và phân cụm.",
-        "skills": {
-            "Regression": {"kw": ["regression", "hồi quy"], "desc": "Dự đoán giá trị liên tục."},
-            "Classification": {"kw": ["classification", "phân loại"], "desc": "Dự đoán nhãn / lớp."},
-            "Clustering": {"kw": ["clustering", "phân cụm"], "desc": "Gom nhóm dữ liệu không nhãn."},
-        },
-    },
 }
 
 
@@ -291,9 +282,6 @@ DEV_GROUPS = {
     "Database": {"icon": "🗄️", "skills": {
         "SQL Server": ["sql server", "t-sql"], "MySQL": ["mysql"], "PostgreSQL": ["postgres"],
         "Data Warehouse": ["data warehouse", "kho dữ liệu"]}},
-    "Machine Learning": {"icon": "🤖", "skills": {
-        "Regression": ["regression", "hồi quy"], "Classification": ["classification", "phân loại"],
-        "Clustering": ["clustering", "phân cụm"]}},
 }
 
 # Nhóm năng lực nổi bật (mục 4). Tiêu chí: kỹ năng (40%) + chứng chỉ (20%) + dự án (20%) + môn học (20%).
@@ -594,8 +582,8 @@ else:
     ss = sem_stats(graded)
     ss["cum"] = ss["gcr"].cumsum() / ss["credits"].cumsum()
     cd = [[r.n, f"{r.credits:.0f}", f"{r.good:.0f}%", hl(r.subjects)] for r in ss.itertuples()]
-    t_sem, t_trend, t_subj, t_donut, t_heat, t_cmp = st.tabs(
-        ["GPA theo học kỳ", "Xu hướng GPA", "Điểm từng môn", "Đạt / chưa đạt", "Heatmap", "So sánh 2 học kỳ"])
+    t_sem, t_trend, t_subj, t_heat, t_cmp = st.tabs(
+        ["GPA theo học kỳ", "Xu hướng GPA", "Điểm từng môn", "Heatmap", "So sánh 2 học kỳ"])
 
     with t_sem:
         f = go.Figure(go.Bar(
@@ -635,21 +623,6 @@ else:
                         yaxis=dict(categoryorder="total ascending"), legend=dict(orientation="h", y=-0.08),
                         hoverlabel=dict(align="left"), height=max(380, 26 * len(graded) + 120), margin=dict(t=50))
         st.plotly_chart(f, width="stretch", key="st_subj")
-
-    with t_donut:
-        lab = {"Passed": "Đạt", "Studying": "Đang học", "Not started": "Chưa học"}
-        stt = sub_f.assign(label=sub_f["status"].map(lab).fillna("Chưa đạt"))
-        grp = stt.groupby("label")["subject_name"].apply(list)
-        order = [x for x in ["Đạt", "Chưa đạt", "Đang học", "Chưa học"] if x in grp.index]
-        f = go.Figure(go.Pie(
-            labels=order, values=[len(grp[x]) for x in order], hole=0.55,
-            marker=dict(colors=[{"Đạt": "#10b981", "Chưa đạt": "#ef4444", "Đang học": "#f59e0b",
-                                 "Chưa học": "#9ca3af"}[x] for x in order]),
-            customdata=[hl(grp[x]) for x in order], sort=False,
-            hovertemplate="<b>%{label}</b><br>%{value} môn (%{percent})<br>%{customdata}<extra></extra>"))
-        f.update_layout(title="Tỷ lệ môn đạt và chưa đạt", hoverlabel=dict(align="left"), height=400,
-                        annotations=[dict(text=f"{n_pass}/{len(sub_f)}<br>môn đạt", showarrow=False, font_size=18)])
-        st.plotly_chart(f, width="stretch", key="st_donut")
 
     with t_heat:
         hm = graded.pivot_table(index="subject_name", columns="semester", values="gpa", aggfunc="mean")
@@ -774,11 +747,18 @@ with tab_rad:
             r=vals, theta=th, name=nm, fill="toself", line=dict(color=colr, width=2), opacity=0.55,
             customdata=[tops.get(g, "") for g in th],
             hovertemplate="<b>%{theta}</b><br>" + nm + ": <b>%{r}</b> / 100<br>Kỹ năng nổi bật: %{customdata}<extra></extra>"))
+    # Thu phóng trục theo giá trị lớn nhất và thu nhỏ khoảng trắng hai bên
+    top = int(min(100, max(20, -(-max(rg["usage"].max(), rg["level"].max()) * 1.2 // 10) * 10)))
     f.update_layout(title="So sánh mức độ thường xuyên sử dụng giữa các nhóm kỹ năng",
-                    polar=dict(radialaxis=dict(visible=True, range=[0, 100])),
-                    legend=dict(orientation="h", y=-0.1), hoverlabel=dict(align="left"), height=520)
-    st.plotly_chart(f, width="stretch", key="sk_rad")
-    st.caption("Radar luôn hiển thị đủ 6 nhóm để so sánh; bấm chú thích để bật/tắt từng bộ dữ liệu.")
+                    polar=dict(radialaxis=dict(visible=True, range=[0, top],
+                                               tickvals=[round(top * i / 4) for i in range(5)])),
+                    legend=dict(orientation="h", y=-0.08, x=0.5, xanchor="center"),
+                    hoverlabel=dict(align="left"), height=440, margin=dict(l=70, r=70, t=60, b=40))
+    _, mid, _ = st.columns([1, 3, 1])
+    with mid:
+        st.plotly_chart(f, width="stretch", key="sk_rad")
+    st.caption(f"Radar luôn hiển thị đủ {len(DEV_GROUPS)} nhóm để so sánh; trục được thu phóng về 0–{top} cho vừa với số liệu. "
+               "Bấm chú thích để bật/tắt từng bộ dữ liệu.")
 
 with tab_time:
     if t0 >= t1:
