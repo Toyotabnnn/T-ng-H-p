@@ -1065,6 +1065,7 @@ with st.sidebar:
     show_cur = st.checkbox("Mức hiện tại", True)
     show_tgt = st.checkbox("Mục tiêu", True)
     show_avg = st.checkbox("Trung bình nhóm", False)
+    zoom_axis = st.checkbox("Thu phóng trục theo mức hiện tại", True)
     target = st.slider("Điểm mục tiêu", 0, 100, 80, 5)
 
 view = st.session_state["group"]
@@ -1091,6 +1092,17 @@ if show_tgt:
 if show_avg:
     series.append(("Trung bình nhóm", [data["level"].mean()] * len(data), "#10b981"))
 
+# Thu phóng trục bán kính để đa giác "Mức hiện tại" không bị nhỏ xíu giữa khoảng trống
+top = 100
+mt_ngoai = False
+if zoom_axis:
+    peaks = [max(v) for n, v, c in series if n != "Mục tiêu"]
+    if peaks:
+        top = int(min(100, max(10, -(-max(peaks) * 1.25 // 5) * 5)))
+        if show_tgt and target > top:
+            mt_ngoai = True
+            series = [x for x in series if x[0] != "Mục tiêu"]
+
 fig = go.Figure()
 for name, vals, color in series:
     fig.add_trace(go.Scatterpolar(
@@ -1099,12 +1111,16 @@ for name, vals, color in series:
 fig.update_traces(opacity=0.55, marker=dict(size=7))
 fig.update_layout(
     title=f"Mức độ thành thạo - {view}",
-    polar=dict(radialaxis=dict(visible=True, range=[0, 100], tickvals=[0, 25, 50, 75, 100]),
+    polar=dict(radialaxis=dict(visible=True, range=[0, top], tickvals=[round(top * i / 4, 1) for i in range(5)]),
                angularaxis=dict(direction="clockwise")),
     legend=dict(orientation="h", y=-0.1, x=0.5, xanchor="center"),
     hoverlabel=dict(align="left", font_size=13), height=560, margin=dict(t=70, b=60))
 st.plotly_chart(fig, width="stretch")
 st.caption("Rê chuột vào từng điểm để xem mô tả kỹ năng. Bấm vào tên bộ dữ liệu ở chú thích để bật/tắt nhanh.")
+if zoom_axis and top < 100:
+    st.caption(f"Trục đang thu phóng về 0–{top} cho vừa với mức hiện tại"
+               + (f"; mục tiêu ({target}) nằm ngoài trục nên tạm ẩn." if mt_ngoai else ".")
+               + " Bỏ chọn *Thu phóng trục theo mức hiện tại* ở thanh bên để xem thang 0–100.")
 
 with st.expander("Cách tính mức thành thạo (0-100)"):
     st.markdown(
