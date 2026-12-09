@@ -1,1 +1,137 @@
-{"PR008": {"problem": "", "dataset": "OpenF1 API (xu\u1ea5t ra CSV, l\u01b0u tr\u00ean Google Drive)", "records": null, "attributes": null, "dtypes": {}, "sample_csv": "", "languages": ["Python"], "tools": ["Excel", "Power BI"], "methods": ["Data Cleaning", "EDA"], "data_types": ["Structured Data", "Time Series"], "preprocessing": [], "eda": [], "visualizations": [], "results": "", "images": [], "notebook_url": "", "colab_url": ""}, "PR001": {"problem": "", "dataset": "D\u1eef li\u1ec7u b\u00e1n h\u00e0ng & v\u1eadn h\u00e0nh doanh nghi\u1ec7p ph\u00e2n ph\u1ed1i th\u1ef1c ph\u1ea9m b\u1ed5 sung (CSV, 2020 - Q1/2025)", "records": null, "attributes": null, "dtypes": {}, "sample_csv": "", "languages": [], "tools": ["Excel", "Power BI"], "methods": ["Data Cleaning", "EDA", "Statistical Analysis"], "data_types": ["Structured Data", "Time Series"], "preprocessing": [], "eda": [], "visualizations": [], "results": "", "images": [], "notebook_url": "", "colab_url": ""}}
+{
+ "PR008": {
+  "problem": "",
+  "dataset": "OpenF1 API (xuất ra CSV, lưu trên Google Drive)",
+  "records": null,
+  "attributes": null,
+  "dtypes": {},
+  "sample_csv": "",
+  "languages": [
+   "Python"
+  ],
+  "tools": [
+   "Excel",
+   "Power BI"
+  ],
+  "methods": [
+   "Data Cleaning",
+   "EDA"
+  ],
+  "data_types": [
+   "Structured Data",
+   "Time Series"
+  ],
+  "preprocessing": [],
+  "eda": [],
+  "visualizations": [],
+  "results": "",
+  "images": [],
+  "notebook_url": "",
+  "colab_url": ""
+ },
+ "PR001": {
+  "problem": "",
+  "dataset": "Dữ liệu bán hàng và vận hành doanh nghiệp phân phối thực phẩm bổ sung (CSV, 2020 - Q1/2025)",
+  "records": null,
+  "attributes": null,
+  "dtypes": {},
+  "sample_csv": "",
+  "languages": [],
+  "tools": [
+   "Excel",
+   "Power BI"
+  ],
+  "methods": [
+   "Data Cleaning",
+   "EDA",
+   "Statistical Analysis"
+  ],
+  "data_types": [
+   "Structured Data",
+   "Time Series"
+  ],
+  "preprocessing": [],
+  "eda": [],
+  "visualizations": [],
+  "results": "",
+  "images": [],
+  "notebook_url": "",
+  "colab_url": ""
+ },
+ "PR009": {
+  "problem": "Người dân và người học dữ liệu khó nhìn thấy thời tiết 2026 của từng xã/phường Hà Nội một cách trực quan. Dự án thu thập dữ liệu cho 126 xã/phường, bắt đầu từ điểm Tằng My (Phúc Thịnh), rồi dựng dashboard để so sánh khu vực.",
+  "dataset": "Open-Meteo API (archive, forecast, air quality) cho 126 xã/phường Hà Nội, từ 01/01/2026; ranh giới xã/phường dạng GeoJSON",
+  "records": 42714,
+  "attributes": 15,
+  "dtypes": {},
+  "sample_csv": "samples/thoi_tiet_tang_my.csv",
+  "languages": [
+   "Python"
+  ],
+  "tools": [
+   "Pandas",
+   "NumPy"
+  ],
+  "methods": [
+   "Data Cleaning",
+   "EDA",
+   "Statistical Analysis"
+  ],
+  "data_types": [
+   "Structured Data",
+   "Time Series"
+  ],
+  "preprocessing": [
+   "Gọi API theo nhóm 8 xã, xử lý giới hạn tốc độ (HTTP 429) và lưu dần để chạy lại không mất dữ liệu.",
+   "Chuẩn hoá cột thời gian, đổi đơn vị và gộp thời tiết với chất lượng không khí (PM2.5).",
+   "Phân loại ngày mưa, nắng, âm u theo ngưỡng người dùng tự đặt."
+  ],
+  "eda": [
+   "Điểm Tằng My: nhiệt độ trung bình khoảng 25,7 °C, tổng mưa khoảng 2.141 mm, 162 ngày mưa, 144 ngày nắng, 32 ngày âm u (338 ngày).",
+   "Giữa 126 xã/phường nhiệt độ trung bình chỉ chênh 25,0 đến 25,8 °C vì lưới dữ liệu 10–25 km, nên các xã gần nhau có số liệu gần như giống nhau."
+  ],
+  "visualizations": [],
+  "images": [],
+  "results": "Dashboard Streamlit với bản đồ 126 xã/phường tô màu theo nhóm, 9 tab phân tích (so sánh khu vực, theo ngày, theo tháng, phân bố mưa, nắng, độ ẩm, bụi mịn, gió) và bộ lọc ngưỡng.",
+  "notebook_url": "",
+  "colab_url": ""
+ },
+ "PR010": {
+  "problem": "Một căn nhà có diện tích và số phòng tắm như vậy thì thuộc nhóm đắt hay rẻ? Dự án phân loại nhà đắt/rẻ (cao hơn hay thấp hơn giá trung vị) và giải thích quyết định của mô hình bằng cây quyết định.",
+  "dataset": "Tin rao bán nhà ở Ấn Độ (house_prices.csv, 81 thành phố/khu vực), giá tính bằng rupee",
+  "records": 187531,
+  "attributes": 3,
+  "dtypes": {},
+  "sample_csv": "house_prices.csv",
+  "languages": [
+   "Python"
+  ],
+  "tools": [
+   "Pandas",
+   "NumPy"
+  ],
+  "methods": [
+   "Data Cleaning",
+   "EDA",
+   "Machine Learning"
+  ],
+  "data_types": [
+   "Structured Data",
+   "Text Data"
+  ],
+  "preprocessing": [
+   "Đổi giá dạng chữ ('42 Lac', '1.5 Cr') về đơn vị Crore; trích số từ diện tích và số phòng tắm.",
+   "Loại giá trị bất thường: diện tích 100–3000 sqft, 1–6 phòng tắm, giá 0,05–20 Crore; còn 96.105 căn.",
+   "Gán nhãn đắt/rẻ theo giá trung vị (0,81 Crore) để hai lớp cân bằng; chia train/test 80/20 có stratify."
+  ],
+  "eda": [
+   "Giá và diện tích lệch phải: nhiều căn nhỏ, ít căn rất lớn.",
+   "Diện tích và số phòng tắm cùng tăng thì xác suất nhà đắt tăng rõ."
+  ],
+  "visualizations": [],
+  "images": [],
+  "results": "DecisionTreeClassifier độ sâu 3 đạt độ chính xác 82,1%, precision 86,8%, recall 75,5% trên 19.221 mẫu kiểm tra. App có ma trận nhầm lẫn, ranh giới quyết định, cây quyết định và ô dự đoán trực tiếp.",
+  "notebook_url": "",
+  "colab_url": ""
+ }
+}
